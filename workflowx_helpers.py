@@ -25,6 +25,7 @@ STATUSES = {
 }
 TERMINAL_STATUSES = {"completed", "cancelled", "failed"}
 _SHA256 = re.compile(r"^[0-9a-fA-F]{64}$")
+_FAKE_IP_PROXY_NETWORK = ipaddress.ip_network("198.18.0.0/15")
 _BAD_FILENAME = re.compile(r'[<>:"/\\|?*\x00-\x1f]')
 _WINDOWS_RESERVED = {
     "CON", "PRN", "AUX", "NUL", *(f"COM{i}" for i in range(1, 10)),
@@ -77,7 +78,7 @@ def validate_url(url: Any, resolver=socket.getaddrinfo) -> str:
         raise ValidationError("url hostname could not be resolved")
     for address in addresses:
         ip = ipaddress.ip_address(address)
-        if not ip.is_global:
+        if not ip.is_global and ip not in _FAKE_IP_PROXY_NETWORK:
             raise ValidationError("url hostname resolves to a non-public address")
     return url
 

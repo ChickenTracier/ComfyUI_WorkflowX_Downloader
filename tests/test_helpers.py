@@ -38,6 +38,12 @@ class HelpersTest(unittest.TestCase):
             validate_create(self.payload(), {"checkpoints": {".safetensors"}},
                             lambda *_args, **_kwargs: [(2, 1, 6, "", ("127.0.0.1", 443))])
 
+    def test_proxy_fake_ip_download_allowed(self):
+        value = validate_create(
+            self.payload(), {"checkpoints": {".safetensors"}},
+            lambda *_args, **_kwargs: [(2, 1, 6, "", ("198.18.3.116", 443))])
+        self.assertEqual(value["url"], self.payload()["url"])
+
     def test_redaction(self):
         redacted = redact_url("https://user:pass@example.com/file?X-Amz-Signature=secret#token")
         self.assertEqual(redacted, "https://example.com/<redacted>")
