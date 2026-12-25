@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.coverage
+.workflowx-downloads/
+bin/windows-x64/aria2c.exe
+bin/linux-x64/aria2c
